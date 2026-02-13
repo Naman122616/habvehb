@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Valentine's Day ❤️</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+    body {
+      height: 100vh; overflow: hidden;
+      background: radial-gradient(circle at bottom, #0b1d3a 0%, #020611 80%);
+      display: flex; align-items: center; justify-content: center; color: white;
+    }
+
+    .stars { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: 0; pointer-events: none; }
+
+    .star {
+      position: absolute; width: 2px; height: 2px; background: white; border-radius: 50%;
+      opacity: 0.8; animation: twinkle 3s infinite ease-in-out; box-shadow: 0 0 6px white;
+    }
+
+    @keyframes twinkle { 0%,100%{opacity:.2;transform:scale(.8);} 50%{opacity:1;transform:scale(1.4);} }
+
+    /* Falling hearts */
+    .heart-fall {
+      position: fixed; top: -20px; color: #ff6b81; font-size: 18px; animation: fall linear forwards; z-index: 1;
+    }
+
+    @keyframes fall { to { transform: translateY(110vh); opacity: 0; } }
+
+    .card {
+      position: relative; z-index: 2; background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(12px);
+      padding: 40px 30px; border-radius: 20px; text-align: center; max-width: 340px;
+      box-shadow: 0 0 25px rgba(255,255,255,0.15); animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
+
+    h1 { font-size: 26px; margin-bottom: 15px; }
+
+    .buttons { margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+    button { border: none; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-size: 14px; transition: .3s ease; }
+
+    .yes { background: #ff4d6d; color: white; box-shadow: 0 0 12px #ff4d6d; }
+    .no { background: #444; color: white; position: relative; }
+
+    .page2, .page3, .finale {
+      position: fixed; inset: 0; background: transparent; display: none;
+      align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: 20px; z-index: 1;
+    }
+
+    .page3 { background: linear-gradient(135deg, #5a3e2b, #f5e6d3); color: #3b2416; }
+
+    .page2 img, .kiss-img { width: 130px; margin: 8px; border-radius: 12px; box-shadow: 0 0 12px rgba(255,255,255,0.35); }
+
+    .glow-text {
+      font-size: 32px; color: #fff; text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d, 0 0 40px #ff4d6d;
+      animation: pulse 2s infinite;
+    }
+
+    /* Bigger finale image */
+    .finale img { width: 200px; margin-top: 15px; border-radius: 14px; box-shadow: 0 0 18px rgba(255,255,255,0.45); }
+
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.6;} }
+
+    /* Fix large image on page 1 */
+    #page1 img { width: 120px; border-radius: 12px; margin-bottom: 10px; }
+  </style>
+</head>
+
+<body>
+  <!-- Background music -->
+  <audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="stars" id="stars"></div>
+
+  <!-- Page 1 -->
+  <div class="card" id="page1">
+    <img src="images/va2.jpg" />
+    <h1>Happy Valentine's Day <span class="heart">❤️</span></h1>
+    <p>mere valentine toh hamesha tum he rahogi ❤️😚</p>
+
+    <div class="buttons">
+      <button class="yes" onclick="goToLove()">bilkul rahungi na ❤️</button>
+      <button class="no" id="noBtn">No 😤</button>
+    </div>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page2" id="page2">
+    <div class="card">
+      <h1>Heyy Babe ❤️😚<span class="heart"></span></h1>
+      <p style="max-width: 400px; margin-top: 10px;">
+        Tum meri life ka sabse beautiful part ho. ✨<br /><br />
+        Chahe distance ho ya problems,
+        meri feelings tumhare liye kabhi change nahi hogi meri pyari wifeyy
+        i love you soo much meri jaan 💖 
+        daro mat paglet ham karlenge na meri jaan 💖<br /><br />
+        <b>Main hamesha tumhara hi rahunga.</b> 💖
+        <b>ab ider aao huggie do jaldi se ❤️😚</b>
+      </p>
+
+      <div>
+        <img src="images/hug1.gif" />
+        <img src="images/hug2.gif" />
+      </div>
+
+      <div class="buttons">
+        <button class="yes" onclick="goToPage3()">abhi or bhi h 😚</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 3 -->
+  <div class="page3" id="page3">
+    <div class="card" style="background:rgba(255,255,255,0.6);color:#3b2416;">
+      <h1>kisshi nhi chahiye kya ? 🫣</h1>
+      <div class="buttons">
+        <button class="yes" onclick="showKiss()">chahiye 😚</button>
+      </div>
+      <div id="kissArea" style="margin-top:15px;display:none;">
+        <img class="kiss-img" src="images/kiss1.gif" />
+        <img class="kiss-img" src="images/kiss2.gif" />
+      </div>
+
+      <div class="buttons" style="margin-top:15px;">
+        <button class="yes" onclick="showFinale()">last surprise 💌</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Finale -->
+  <div class="finale" id="finale">
+    <div class="glow-text">I Love You Forever ❤️</div>
+     <img class="kiss-img" src="images/flower.jpg" />
+  </div>
+
+  <script>
+    const starsContainer = document.getElementById('stars');
+
+    for (let i = 0; i < 150; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.left = Math.random()*100 + 'vw';
+      star.style.top = Math.random()*100 + 'vh';
+      star.style.animationDuration = 2 + Math.random()*3 + 's';
+      star.style.animationDelay = Math.random()*5 + 's';
+      starsContainer.appendChild(star);
+    }
+
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const page3 = document.getElementById('page3');
+    const finale = document.getElementById('finale');
+
+    function goToLove(){ page1.style.display='none'; page2.style.display='flex'; }
+    function goToPage3(){ page2.style.display='none'; page3.style.display='flex'; }
+    function showKiss(){ document.getElementById('kissArea').style.display='block'; }
+    function showFinale(){ page3.style.display='none'; finale.style.display='flex'; startHearts(); }
+
+    function startHearts(){
+      setInterval(()=>{
+        const heart=document.createElement('div');
+        heart.className='heart-fall';
+        heart.style.left=Math.random()*100+'vw';
+        heart.style.animationDuration=3+Math.random()*2+'s';
+        heart.innerText='❤️';
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),5000);
+      },300);
+    }
+
+    const noBtn = document.getElementById('noBtn');
+    noBtn.addEventListener('mouseover',()=>{
+      const x = Math.random()*(window.innerWidth-100);
+      const y = Math.random()*(window.innerHeight-50);
+      noBtn.style.position='fixed'; noBtn.style.left=x+'px'; noBtn.style.top=y+'px';
+    });
+  </script>
+</body>
+</html>
